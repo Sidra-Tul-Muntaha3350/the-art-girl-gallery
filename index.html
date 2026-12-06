@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art Girl Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;r
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        :root {
+            --cream: #f5f5f0;
+            --black: #111111;
+            --text: #222222;
+            --accent: #c0a16b;
+            --accent-light: #d4bc8a;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --artistic-pattern: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(192, 161, 107, 0.05)" stroke-width="0.5"/></svg>');
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: var(--artistic-pattern);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--black);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.2rem 5%;
+            background-image: repeating-linear-gradient(45deg, rgba(192, 161, 107, 0.05) 0px, rgba(192, 161, 107, 0.05) 1px, transparent 1px, transparent 11px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            position: relative;
+        }
+
+        .logo i {
+            color: var(--accent);
+            animation: rotatePalette 8s infinite linear;
+        }
+
+        .logo span {
+            position: relative;
+        }
+
+        .logo span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover span::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container input {
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(192, 161, 107, 0.3);
+            background: rgba(245, 245, 240, 0.1);
+            color: var(--cream);
+            width: 0;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .search-container input.active {
+            width: 200px;
+            opacity: 1;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 12px;
+            cursor: pointer;
+        }
+
+        .nav-icons i {
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--cream);
+        }
+
+        .nav-icons i:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: var(--black);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text);
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+            background: 
+                linear-gradient(rgba(245, 245, 240, 0.628), rgba(245, 245, 240, 0.85)), 
+                url('images/12.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .hero h1 span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--accent);
+            z-index: -1;
+            transform: scaleX(1.1);
+            transform-origin: center;
+            animation: expandLine 1.5s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            color: var(--text);
+            position: relative;
+        }
+
+        .hero p::before, .hero p::after {
+            content: "❝";
+            position: absolute;
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.3;
+        }
+
+        .hero p::before {
+            top: -20px;
+            left: -30px;
+        }
+
+        .hero p::after {
+            content: "❞";
+            bottom: -40px;
+            right: -30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--black);
+            color: var(--cream);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--accent);
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Gallery Section */
+        .section-title {
+            text-align: center;
+            margin: 6rem 0 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: var(--black);
+            display: inline-block;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+            background: var(--cream);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            z-index: 0;
+        }
+
+        .gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-filters {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            color: var(--black);
+            border: 2px solid var(--black);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--black);
+            transition: all 0.6s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .filter-btn:hover::before, .filter-btn.active::before {
+            width: 100%;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--cream);
+            border-color: var(--black);
+        }
+
+        .pagination {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            justify-content: center;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .page-btn.active, .page-btn:hover {
+            background: var(--black);
+            color: var(--cream);
+        }
+
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .art-card {
+            background: var(--cream);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeUp 0.8s forwards;
+            border: 1px solid rgba(17, 17, 17, 0.1);
+        }
+
+        .art-card:nth-child(1) { animation-delay: 0.1s; }
+        .art-card:nth-child(2) { animation-delay: 0.2s; }
+        .art-card:nth-child(3) { animation-delay: 0.3s; }
+        .art-card:nth-child(4) { animation-delay: 0.4s; }
+        .art-card:nth-child(5) { animation-delay: 0.5s; }
+        .art-card:nth-child(6) { animation-delay: 0.6s; }
+        .art-card:nth-child(7) { animation-delay: 0.7s; }
+        .art-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .art-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .art-img {
+            height: 320px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .art-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(17, 17, 17, 0.1) 100%);
+            z-index: 1;
+        }
+
+        .art-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .art-card:hover .art-img img {
+            transform: scale(1.1);
+        }
+
+        .art-info {
+            padding: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .art-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .art-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.2rem;
+        }
+
+        .price {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--black);
+        }
+
+        .art-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .add-to-cart, .buy-now {
+            background: var(--black);
+            color: var(--cream);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+        }
+
+        .buy-now {
+            background: var(--accent);
+            color: var(--black);
+            width: auto;
+            padding: 0 1.2rem;
+            border-radius: 50px;
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent);
+            transform: rotate(90deg) scale(1.1);
+            color: var(--black);
+        }
+        
+        .buy-now:hover {
+            background: var(--accent-light);
+            transform: translateY(-3px);
+        }
+        
+        /* Tagline Animation Section */
+        .tagline-section {
+            background: linear-gradient(135deg, rgba(192, 161, 107, 0.1), rgba(192, 161, 107, 0.05));
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tagline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tagline {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--black);
+            line-height: 1.3;
+            margin-bottom: 3rem;
+            min-height: 200px;
+        }
+        
+        .tagline-word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+        }
+        
+        .tagline-btn {
+            opacity: 0;
+            transform: translateY(30px);
+            animation-delay: 3.5s;
+        }
+        
+        /* Art Tool Decorations */
+        .art-tool {
+            position: absolute;
+            font-size: 2.5rem;
+            color: rgba(192, 161, 107, 0.3);
+            animation: float 6s infinite ease-in-out;
+            z-index: 1;
+        }
+        
+        .tool-1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .tool-2 { top: 15%; right: 15%; animation-delay: 1s; }
+        .tool-3 { bottom: 20%; left: 15%; animation-delay: 2s; }
+        .tool-4 { bottom: 15%; right: 10%; animation-delay: 3s; }
+        .tool-5 { top: 30%; left: 25%; animation-delay: 0.5s; }
+        .tool-6 { top: 40%; right: 25%; animation-delay: 1.5s; }
+        .tool-7 { bottom: 30%; left: 30%; animation-delay: 2.5s; }
+        .tool-8 { bottom: 40%; right: 30%; animation-delay: 3.5s; }
+
+        /* About Artist Section */
+        .about-artist {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            background: rgba(192, 161, 107, 0.05);
+            padding: 4rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-artist::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: radial-gradient(rgba(192, 161, 107, 0.1) 2px, transparent 2px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .artist-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transform: rotate(-3deg);
+            transition: var(--transition);
+            border: 10px solid var(--cream);
+        }
+
+        .artist-image:hover {
+            transform: rotate(0) scale(1.02);
+        }
+
+        .artist-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .artist-info {
+            flex: 1;
+        }
+
+        .artist-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .artist-info h2 span {
+            position: relative;
+        }
+
+        .artist-info h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent);
+            z-index: -1;
+        }
+
+        .artist-info p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .artist-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(192, 161, 107, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-text {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--black);
+            padding: 8rem 2rem;
+            color: var(--cream);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(192, 161, 107, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(192, 161, 107, 0.1) 0%, transparent 20%);
+            pointer-events: none;
+        }
+
+        .testimonials h2 {
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: var(--cream);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonials h2 span {
+            position: relative;
+        }
+
+        .testimonials h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent);
+            z-index: -1;
+        }
+
+        .testimonial-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            overflow-x: hidden;
+        }
+
+        .testimonial-card {
+            background: rgba(245, 245, 240, 0.1);
+            padding: 2.5rem;
+            border-radius: 15px;
+            min-width: 350px;
+            transition: var(--transition);
+            transform: translateX(100%);
+            opacity: 0;
+            animation: slideIn 0.8s forwards;
+            position: relative;
+            z-index: 1;
+            text-align: left;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.4s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: """;
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .client {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .client-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+        }
+        
+        .client-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .client-info {
+            text-align: left;
+        }
+        
+        .client-name {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+        
+        .client-title {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            padding: 6rem 2rem 2rem;
+            color: var(--cream);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            color: var(--cream);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-column p {
+            color: #bdc3c7;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .footer-links li:hover {
+            transform: translateX(10px);
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(192, 161, 107, 0.1);
+            color: var(--cream);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-7px);
+            color: var(--black);
+        }
+
+        .newsletter input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(245, 245, 240, 0.1);
+            border: 1px solid rgba(192, 161, 107, 0.3);
+            border-radius: 8px;
+            margin: 1.2rem 0;
+            color: var(--cream);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .newsletter input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(192, 161, 107, 0.2);
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes expandLine {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes rotatePalette {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes wordAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .tagline {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .art-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .about-artist {
+                flex-direction: column;
+                padding: 3rem;
+            }
+
+            .artist-image {
+                max-width: 500px;
+                margin-bottom: 2rem;
+            }
+            
+            .gallery-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tagline {
+                font-size: 2.5rem;
+                min-height: 170px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1rem 0;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                height: 90vh;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .gallery-filters {
+                gap: 0.8rem;
+            }
+            
+            .filter-btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .testimonial-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tagline {
+                font-size: 2rem;
+                min-height: 150px;
+            }
+            
+            .artist-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 85vh;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+            
+            .art-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .tagline {
+                font-size: 1.8rem;
+                min-height: 130px;
+            }
+            
+            .art-tool {
+                font-size: 1.8rem;
+            }
+            
+            .tool-1, .tool-2, .tool-3, .tool-4, 
+            .tool-5, .tool-6, .tool-7, .tool-8 {
+                display: none;
+            }
+            
+            .tool-1, .tool-3, .tool-5, .tool-7 {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span>The Art Girl</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+                <a href="#process">Process</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="nav-icons">
+                <div class="search-container">
+                    <i class="fas fa-search" id="search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search artworks...">
+                </div>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <i class="fas fa-user" id="user-icon"></i>
+                <i class="fas fa-sign-in-alt" id="login-icon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Where <span>My Brush</span> Tells Stories</h1>
+            <p>Every painting holds a feeling, a memory, a moment — made with care and true emotion.</p>
+            <div class="hero-btns">
+                <button class="btn" id="explore-btn">Explore Artworks</button>
+                <button class="btn btn-accent">View My Process</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-title">
+            <h2>My Art Collection</h2>
+        </div>
+        
+        <div class="gallery-controls">
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="abstract">Abstract</button>
+                <button class="filter-btn" data-filter="calligraphy">Calligraphy</button>
+                <button class="filter-btn" data-filter="modern">Modern</button>
+                <button class="filter-btn" data-filter="nature">Nature</button>
+                <button class="filter-btn" data-filter="portraits">Portraits</button>
+            </div>
+        </div>
+        
+        <div class="art-grid">
+            <!-- Artworks will be generated dynamically -->
+        </div>
+        
+        <div class="pagination" id="pagination-container">
+            <!-- Page buttons will be generated dynamically -->
+        </div>
+    </section>
+    
+    <!-- Tagline Animation Section -->
+     
+    <section class="tagline-section">
+        <div class="art-tool tool-1"><i class="fas fa-paint-brush"></i></div>
+        <div class="art-tool tool-2"><i class="fas fa-palette"></i></div>
+        <div class="art-tool tool-3"><i class="fas fa-pencil-alt"></i></div>
+        <div class="art-tool tool-4"><i class="fas fa-ruler-combined"></i></div>
+        <div class="art-tool tool-5"><i class="fas fa-spray-can"></i></div>
+        <div class="art-tool tool-6"><i class="fas fa-stamp"></i></div>
+        <div class="art-tool tool-7"><i class="fas fa-eraser"></i></div>
+        <div class="art-tool tool-8"><i class="fas fa-fill-drip"></i></div>
+        
+        <div class="tagline-container">
+            <div class="tagline" id="animated-tagline">
+                <!-- Words will be dynamically inserted -->
+            </div>
+            <button class="btn tagline-btn" id="inspiration-btn">Discover My Inspiration</button>
+        </div>
+    </section>
+    
+    <!-- About Artist Section -->
+    <section class="about-artist" id="about">
+        <div class="artist-image">
+            <img src="images/18.jpg" alt="The Art Girl">
+        </div>
+        <div class="artist-info">
+            <h2>About <span>The Art Girl</span></h2>
+            <p>I'm Sidra-Tul-Muntaha, known professionally as The Art Girl.
+My journey as an artist began with a simple hobby picking up a brush during quiet moments and letting creativity lead the way.
+
+With over 4 years of experience, my work has evolved to capture the emotional essence of moments through expressive brushwork and thoughtful color palettes. Each piece is a reflection of a feeling, a memory, or a story  painted with purpose and heart.</p>
+            
+            <div class="artist-stats">
+                <div class="stat-card">
+                    <div class="stat-number">250+</div>
+                    <div class="stat-text">Artworks Created</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">42</div>
+                    <div class="stat-text">Exhibitions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-text">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">28</div>
+                    <div class="stat-text">Countries Collected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Reviews -->
+<section class="testimonials" id="client-reviews">
+    <h2>Client <span>Reviews</span></h2>
+    <div class="testimonial-container">
+        <div class="testimonial-card">
+            <p class="testimonial-text">"The Art Girl's work transformed my living space. Her 'Oceanic Dreams' piece brings me peace every time I look at it. The attention to detail and emotional depth in her work is exceptional."</p>
+            <div class="client">
+                <div class="client-avatar">
+                    <img src="images/kainat.jpg" alt="Sarah Johnson">
+                </div>
+                <div class="client-info">
+                    <div class="client-name">kainat nasir</div>
+                    <div class="verified-buyer">Verified Buyer</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"As a gallery owner, I've seen countless artists, but The Art Girl's unique perspective stands out. Her ability to capture emotion through color and texture is unparalleled. Collectors consistently praise her work."</p>
+            <div class="client">
+                <div class="client-avatar">
+                    <img src="images/shakir.jpg" alt="Michael Thompson">
+                </div>
+                <div class="client-info">
+                    <div class="client-name">shakir khattak</div>
+                    <div class="verified-buyer">Verified Buyer</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"I commissioned a piece from The Art Girl for our corporate headquarters. She captured our company's essence perfectly. The artwork has become a conversation piece and source of inspiration for our entire team."</p>
+            <div class="client">
+                <div class="client-avatar">
+                    <img src="images/ajwa.jpg" alt="Emily Chen">
+                </div>
+                <div class="client-info">
+                    <div class="client-name">Ajwa saeed</div>
+                    <div class="verified-buyer">Verified Buyer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>The Art Girl</h3>
+                <p>Creating emotional, expressive artwork that tells stories and captures moments.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#process">Creative Process</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Me</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Studio 42, Art District, Barcelona</p>
+                <p><i class="fas fa-phone"></i> +34 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> sidratulmuntaha3350@gmail.com</p>
+                <p><i class="fas fa-calendar-alt"></i> Studio visits by appointment</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe for updates on new collections, exhibitions, and studio events.</p>
+                <form class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 The Art Girl. All rights reserved. | Created with passion and creativity</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">Login</button>
+                    <span class="form-switch" id="show-register">Create Account</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">Register</button>
+                    <span class="form-switch" id="show-login">Already have an account?</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Artwork data for The Art Girl using local images
+        const artworks = [
+
+            // Modern (10 images)
+            { id: 16, title: "Modern Art ", artist: "The Art Girl", price: 2400, category: "modern", image: "images/modern/1.jpg" },
+            { id: 17, title: "Modern Art ", artist: "The Art Girl", price: 2600, category: "modern", image: "images/modern/2.jpg" },
+            { id: 18, title: "Modern Art ", artist: "The Art Girl", price: 2200, category: "modern", image: "images/modern/3.jpg" },
+            { id: 19, title: "Modern Art ", artist: "The Art Girl", price: 2800, category: "modern", image: "images/modern/4.jpg" },
+            { id: 20, title: "Modern Art ", artist: "The Art Girl", price: 2500, category: "modern", image: "images/modern/5.jpg" },
+            { id: 21, title: "Modern Art ", artist: "The Art Girl", price: 2700, category: "modern", image: "images/modern/6.jpg" },
+            { id: 22, title: "Modern Art ", artist: "The Art Girl", price: 2300, category: "modern", image: "images/modern/7.jpg" },
+            { id: 23, title: "Modern Art ", artist: "The Art Girl", price: 2900, category: "modern", image: "images/modern/8.jpg" },
+            { id: 24, title: "Modern Art ", artist: "The Art Girl", price: 2550, category: "modern", image: "images/modern/9.jpg" },
+            { id: 25, title: "Modern Art ", artist: "The Art Girl", price: 2650, category: "modern", image: "images/modern/10.jpg" },
+
+            // Abstract (5 images)
+            { id: 1, title: "Airborne", artist: "The Art Girl", price: 500, category: "abstract", image: "images/abstract/1.jpg" },
+            { id: 2, title: "A Moment of Solitude", artist: "The Art Girl", price: 2200, category: "abstract", image: "images/abstract/2.jpg" },
+            { id: 3, title: "Forest Path", artist: "The Art Girl", price: 1950, category: "abstract", image: "images/abstract/3.jpg" },
+            { id: 4, title: "wolf", artist: "The Art Girl", price: 2100, category: "abstract", image: "images/abstract/4.jpg" },
+            { id: 5, title: "nature", artist: "The Art Girl", price: 2300, category: "abstract", image: "images/abstract/5.jpg" },
+            
+            // Calligraphy (10 images)
+            { id: 6, title: "Calligraphy Art ", artist: "The Art Girl", price: 1500, category: "calligraphy", image: "images/calligraphy/1.jpg" },
+            { id: 7, title: "Surah Al-Ikhlas", artist: "The Art Girl", price: 1650, category: "calligraphy", image: "images/calligraphy/2.jpg" },
+            { id: 8, title: "khana kaba", artist: "The Art Girl", price: 1750, category: "calligraphy", image: "images/calligraphy/3.jpg" },
+            { id: 9, title: "Remember you i will remember you", artist: "The Art Girl", price: 1600, category: "calligraphy", image: "images/calligraphy/4.jpg" },
+            { id: 10, title: "Help of Allah is near", artist: "The Art Girl", price: 1850, category: "calligraphy", image: "images/calligraphy/5.jpg" },
+            { id: 11, title: "Arabic Art", artist: "The Art Girl", price: 1950, category: "calligraphy", image: "images/calligraphy/6.jpg" },
+            { id: 12, title: "Kun Faya Kun", artist: "The Art Girl", price: 1700, category: "calligraphy", image: "images/calligraphy/7.jpg" },
+            { id: 13, title: "Arabic Calligraphy Art ", artist: "The Art Girl", price: 1800, category: "calligraphy", image: "images/calligraphy/8.jpg" },
+            { id: 14, title: "Arabic Calligraphy Art", artist: "The Art Girl", price: 1900, category: "calligraphy", image: "images/calligraphy/9.jpg" },
+            { id: 15, title: "Arabic Calligraphy Art X", artist: "The Art Girl", price: 2000, category: "calligraphy", image: "images/calligraphy/10.jpg" },
+            
+            
+            
+            // Nature (7 images)
+            { id: 26, title: "Nature Study I", artist: "The Art Girl", price: 1900, category: "nature", image: "images/nature/1.jpg" },
+            { id: 27, title: "Nature Study II", artist: "The Art Girl", price: 2100, category: "nature", image: "images/nature/2.jpg" },
+            { id: 28, title: "Nature Study III", artist: "The Art Girl", price: 1800, category: "nature", image: "images/nature/3.jpg" },
+            { id: 29, title: "Nature Study IV", artist: "The Art Girl", price: 2200, category: "nature", image: "images/nature/4.jpg" },
+            { id: 30, title: "Nature Study V", artist: "The Art Girl", price: 1950, category: "nature", image: "images/nature/5.jpg" },
+            { id: 31, title: "Nature Study VI", artist: "The Art Girl", price: 2050, category: "nature", image: "images/nature/6.jpg" },
+            { id: 32, title: "Nature Study VII", artist: "The Art Girl", price: 2150, category: "nature", image: "images/nature/7.jpg" },
+            
+            // Portraits (12 images)
+            { id: 33, title: "Portrait ", artist: "The Art Girl", price: 3000, category: "portraits", image: "images/portraits/1.jpg" },
+            { id: 34, title: "Portrait ", artist: "The Art Girl", price: 3200, category: "portraits", image: "images/portraits/2.jpg" },
+            { id: 35, title: "Portrait ", artist: "The Art Girl", price: 2900, category: "portraits", image: "images/portraits/3.jpg" },
+            { id: 36, title: "Portrait ", artist: "The Art Girl", price: 3100, category: "portraits", image: "images/portraits/4.jpg" },
+            { id: 37, title: "Portrait ", artist: "The Art Girl", price: 3300, category: "portraits", image: "images/portraits/5.jpg" },
+            { id: 38, title: "Portrait ", artist: "The Art Girl", price: 2800, category: "portraits", image: "images/portraits/6.jpg" },
+            { id: 39, title: "Portrait ", artist: "The Art Girl", price: 3050, category: "portraits", image: "images/portraits/7.jpg" },
+            { id: 40, title: "Portrait ", artist: "The Art Girl", price: 2950, category: "portraits", image: "images/portraits/8.jpg" },
+            { id: 41, title: "Portrait ", artist: "The Art Girl", price: 3150, category: "portraits", image: "images/portraits/9.jpg" },
+            { id: 42, title: "Portrait ", artist: "The Art Girl", price: 3250, category: "portraits", image: "images/portraits/10.jpg" },
+            { id: 43, title: "Portrait ", artist: "The Art Girl", price: 3350, category: "portraits", image: "images/portraits/11.jpg" },
+            { id: 44, title: "Portrait ", artist: "The Art Girl", price: 3450, category: "portraits", image: "images/portraits/12.jpg" }
+        ];
+
+        // DOM Elements
+        const artGrid = document.querySelector('.art-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const paginationContainer = document.getElementById('pagination-container');
+        const searchIcon = document.getElementById('search-icon');
+        const searchInput = document.getElementById('search-input');
+        const exploreBtn = document.getElementById('explore-btn');
+        const userIcon = document.getElementById('user-icon');
+        const loginIcon = document.getElementById('login-icon');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const showRegister = document.getElementById('show-register');
+        const showLogin = document.getElementById('show-login');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const cartCount = document.querySelector('.cart-count');
+        const taglineElement = document.getElementById('animated-tagline');
+        const taglineBtn = document.getElementById('inspiration-btn');
+        
+        const taglineWords = [
+         "Art", "   ", "is", "   ", "not", "   ", "what", "   ", "you", "   ", "see,", "   ", 
+        "but", "   ", "what","   ", "you", "   ", "make", "   ", "others", "   ", "see."
+];
+
+        // Pagination variables
+        let currentPage = 1;
+        let itemsPerPage = 6;
+        let currentArtworks = [...artworks];
+        let currentFilter = 'all';
+
+        // Initialize animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Render artworks for a specific page
+        function renderArtworks(page) {
+            artGrid.innerHTML = '';
+            
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const artworksToDisplay = currentArtworks.slice(startIndex, endIndex);
+            
+            artworksToDisplay.forEach(art => {
+                const artCard = document.createElement('div');
+                artCard.className = 'art-card animate-on-scroll';
+                artCard.innerHTML = `
+                    <div class="art-img">
+                        <img src="${art.image}" alt="${art.title}" onerror="this.src='https://via.placeholder.com/300x400?text=Image+Not+Found'">
+                    </div>
+                    <div class="art-info">
+                        <h3 class="art-title">${art.title}</h3>
+                        <div class="art-details">
+                            <div class="price">$${art.price.toLocaleString()}</div>
+                            <div class="art-actions">
+                                <button class="add-to-cart">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="buy-now">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                artGrid.appendChild(artCard);
+            });
+            
+            // Reinitialize animations
+            document.querySelectorAll('.art-card').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Add event listeners to new buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', addToCart);
+            });
+            
+            document.querySelectorAll('.buy-now').forEach(button => {
+                button.addEventListener('click', buyNow);
+            });
+        }
+
+        // Render pagination buttons
+        function renderPagination() {
+            paginationContainer.innerHTML = '';
+            
+            const totalPages = Math.ceil(currentArtworks.length / itemsPerPage);
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderArtworks(currentPage);
+                    renderPagination();
+                });
+                paginationContainer.appendChild(pageBtn);
+            }
+        }
+
+        // Filter artworks by category
+        function filterArtworks(category) {
+            currentPage = 1;
+            currentFilter = category;
+            
+            if (category === 'all') {
+                currentArtworks = [...artworks];
+            } else {
+                currentArtworks = artworks.filter(art => art.category === category);
+            }
+            
+            renderArtworks(currentPage);
+            renderPagination();
+        }
+
+        // Add to cart functionality
+        function addToCart() {
+            let count = parseInt(cartCount.textContent);
+            count++;
+            cartCount.textContent = count;
+            
+            // Animation effect
+            this.style.backgroundColor = '#c0a16b';
+            this.style.color = '#111111';
+            setTimeout(() => {
+                this.style.backgroundColor = '';
+                this.style.color = '';
+            }, 500);
+            
+            // Create floating cart item animation
+            const rect = this.getBoundingClientRect();
+            const floatingItem = document.createElement('div');
+            floatingItem.innerHTML = '<i class="fas fa-palette"></i>';
+            floatingItem.style.position = 'fixed';
+            floatingItem.style.left = `${rect.left}px`;
+            floatingItem.style.top = `${rect.top}px`;
+            floatingItem.style.fontSize = '24px';
+            floatingItem.style.color = '#c0a16b';
+            floatingItem.style.zIndex = '1000';
+            floatingItem.style.transition = 'all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            document.body.appendChild(floatingItem);
+            
+            // Animate to cart
+            setTimeout(() => {
+                const cartIconRect = document.querySelector('.cart-icon').getBoundingClientRect();
+                floatingItem.style.left = `${cartIconRect.left}px`;
+                floatingItem.style.top = `${cartIconRect.top}px`;
+                floatingItem.style.transform = 'scale(0.5)';
+                floatingItem.style.opacity = '0.5';
+            }, 10);
+            
+            // Remove after animation
+            setTimeout(() => {
+                floatingItem.remove();
+            }, 800);
+        }
+        
+        // Buy now functionality
+        function buyNow() {
+            alert('Thank you for your purchase! Your artwork will be delivered soon.');
+            addToCart.call(this);
+        }
+
+        // Search functionality
+        function searchArtworks(query) {
+            currentPage = 1;
+            
+            if (query.trim() === '') {
+                // If search is empty, return to current filter
+                filterArtworks(currentFilter);
+            } else {
+                // Filter artworks based on search query
+                currentArtworks = artworks.filter(art => 
+                    art.title.toLowerCase().includes(query.toLowerCase()) || 
+                    art.category.toLowerCase().includes(query.toLowerCase())
+                );
+                
+                renderArtworks(currentPage);
+                renderPagination();
+            }
+        }
+        
+        // Animate tagline words one by one
+        function animateTagline() {
+            taglineElement.innerHTML = '';
+            taglineWords.forEach((word, index) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'tagline-word';
+                wordSpan.textContent = word + ' ';
+                wordSpan.style.animationDelay = `${index * 0.3}s`;
+                taglineElement.appendChild(wordSpan);
+                
+                // Apply animation after adding to DOM
+                setTimeout(() => {
+                    wordSpan.style.animation = 'wordAppear 0.8s forwards';
+                }, 10);
+            });
+            
+            // Show button after all words have appeared
+            setTimeout(() => {
+                taglineBtn.style.animation = 'wordAppear 0.8s forwards';
+            }, taglineWords.length * 300);
+        }
+        
+        // Initialize tagline animation
+        function initTaglineAnimation() {
+            animateTagline();
+            
+            // Add event listener to button
+            taglineBtn.addEventListener('click', () => {
+                document.querySelector('#about').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+        }
+
+        // Event Listeners
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                filterArtworks(this.dataset.filter);
+            });
+        });
+
+        searchIcon.addEventListener('click', () => {
+            searchInput.classList.toggle('active');
+            if (searchInput.classList.contains('active')) {
+                searchInput.focus();
+            }
+        });
+
+        searchInput.addEventListener('input', () => {
+            searchArtworks(searchInput.value);
+        });
+
+        exploreBtn.addEventListener('click', () => {
+            document.querySelector('#gallery').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        userIcon.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        loginIcon.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'none';
+            });
+        });
+
+        showRegister.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'flex';
+        });
+
+        showLogin.addEventListener('click', () => {
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login successful!');
+            loginModal.style.display = 'none';
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Account created successfully!');
+            registerModal.style.display = 'none';
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        renderArtworks(currentPage);
+        renderPagination();
+        initTaglineAnimation();
+        document.querySelectorAll('.art-card, .testimonial-card, .about-artist, .section-title').forEach(el => {
+            el.classList.add('animate-on-scroll');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

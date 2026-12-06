@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art Girl Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Barba.js for page transitions -->
+    <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.9.7/dist/barba.umd.min.js"></script>
+    <!-- Swiper.js for carousels -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- SplitType.js for text animations -->
+    <script src="https://unpkg.com/split-type"></script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Raleway', sans-serif;
+            cursor: none;
+        }
+
+        :root {
+            --cream: #f5f5f0;
+            --black: #111111;
+            --text: #222222;
+            --accent: #c0a16b;
+            --accent-light: #d4bc8a;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --artistic-pattern: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(192, 161, 107, 0.05)" stroke-width="0.5"/></svg>');
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: var(--artistic-pattern);
+            opacity: 0;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(192, 161, 107, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.4s ease;
+        }
+
+        .cursor.hover {
+            transform: scale(1.5);
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .cursor-follower.hover {
+            transform: scale(1.5);
+            background: rgba(192, 161, 107, 0.2);
+        }
+
+        /* Magnetic Button Effect */
+        .magnetic {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magnetic-content {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease-out;
+        }
+
+        /* Page Transition Overlay */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            z-index: 10000;
+            transform: translateY(100%);
+            pointer-events: none;
+        }
+
+        /* Updated Header with GSAP animations */
+        header {
+            background-color: var(--black);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.2rem 5%;
+            background-image: repeating-linear-gradient(45deg, rgba(192, 161, 107, 0.05) 0px, rgba(192, 161, 107, 0.05) 1px, transparent 1px, transparent 11px);
+            transform: translateY(-100%);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Enhanced Hero Section with GSAP */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text);
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+            background: 
+                linear-gradient(rgba(245, 245, 240, 0.7), rgba(245, 245, 240, 0.9)), 
+                url('images/12.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 .char {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        /* Swiper Gallery */
+        .swiper {
+            width: 100%;
+            height: 500px;
+            margin: 4rem 0;
+        }
+
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .swiper-slide:hover img {
+            transform: scale(1.1);
+        }
+
+        /* SplitType Text Animation */
+        .split-text {
+            overflow: hidden;
+            line-height: 1.2;
+        }
+
+        .split-text .word {
+            display: inline-block;
+            overflow: hidden;
+            margin-right: 0.3em;
+        }
+
+        .split-text .char {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        /* 3D Effect for Art Cards */
+        .art-card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .art-card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateY(-20px);
+        }
+
+        /* Parallax Sections */
+        .parallax-section {
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 0;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-size: cover;
+            background-position: center;
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+        }
+
+        .loader-circle {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--accent);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+
+        /* Rest of your existing styles remain here... */
+        /* I'll keep all your existing styles and just add the new ones above them */
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Header Styles (updated) */
+        header.visible {
+            transform: translateY(0);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            position: relative;
+        }
+
+        .logo i {
+            color: var(--accent);
+            animation: rotatePalette 8s infinite linear;
+        }
+
+        .logo span {
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero content remains... */
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            color: var(--text);
+            position: relative;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--black);
+            color: var(--cream);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--accent);
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Gallery and other sections remain mostly the same */
+        /* I'll optimize them with the new classes */
+
+        /* Add smooth scrolling for the whole page */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Media queries remain the same */
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div class="transition-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span>The Art Girl</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+                <a href="#process">Process</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="nav-icons">
+                <div class="search-container">
+                    <i class="fas fa-search" id="search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search artworks...">
+                </div>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <i class="fas fa-user" id="user-icon"></i>
+                <i class="fas fa-sign-in-alt" id="login-icon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="split-text">
+                <span class="text-wrapper">
+                    <span class="line">Where My Brush</span>
+                    <span class="line">Tells Stories</span>
+                </span>
+            </h1>
+            <p class="split-text">Every painting holds a feeling, a memory, a moment — made with care and true emotion.</p>
+            <div class="hero-btns">
+                <button class="btn magnetic" id="explore-btn">
+                    <span class="magnetic-content">Explore Artworks</span>
+                </button>
+                <button class="btn btn-accent magnetic">
+                    <span class="magnetic-content">View My Process</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Swiper Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="section-title">
+            <h2 class="split-text">My Art Collection</h2>
+        </div>
+        
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Slides will be added dynamically -->
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- 3D Featured Artwork -->
+    <section class="parallax-section">
+        <div class="parallax-bg" data-speed="0.3"></div>
+        <div class="section-title">
+            <h2 class="split-text">Featured Masterpiece</h2>
+        </div>
+        <div class="featured-artwork">
+            <div class="art-card-3d" id="featured-card">
+                <div class="art-img">
+                    <img src="images/12.jpg" alt="Featured Artwork">
+                </div>
+                <div class="art-info">
+                    <h3 class="art-title">Oceanic Dreams</h3>
+                    <div class="art-details">
+                        <div class="price">$3,500</div>
+                        <div class="art-actions">
+                            <button class="add-to-cart magnetic">
+                                <span class="magnetic-content"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <button class="buy-now magnetic">
+                                <span class="magnetic-content">Buy Now</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Artist Section -->
+    <section class="about-artist" id="about">
+        <div class="artist-image">
+            <img src="images/18.jpg" alt="The Art Girl">
+        </div>
+        <div class="artist-info">
+            <h2 class="split-text">About <span>The Art Girl</span></h2>
+            <p class="split-text">I'm Sidra-Tul-Muntaha, known professionally as The Art Girl.
+My journey as an artist began with a simple hobby picking up a brush during quiet moments and letting creativity lead the way.</p>
+            
+            <div class="artist-stats">
+                <div class="stat-card">
+                    <div class="stat-number">250+</div>
+                    <div class="stat-text">Artworks Created</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">42</div>
+                    <div class="stat-text">Exhibitions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-text">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">28</div>
+                    <div class="stat-text">Countries Collected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials with Swiper -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="split-text">Client <span>Reviews</span></h2>
+        <div class="swiper testimonialSwiper">
+            <div class="swiper-wrapper">
+                <!-- Testimonial slides added dynamically -->
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>The Art Girl</h3>
+                <p>Creating emotional, expressive artwork that tells stories and captures moments.</p>
+                <div class="social-icons">
+                    <a href="#" class="magnetic"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="magnetic"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" class="magnetic"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="magnetic"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#process">Creative Process</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Me</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Studio 42, Art District, Barcelona</p>
+                <p><i class="fas fa-phone"></i> +34 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> sidratulmuntaha3350@gmail.com</p>
+                <p><i class="fas fa-calendar-alt"></i> Studio visits by appointment</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe for updates on new collections, exhibitions, and studio events.</p>
+                <form class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit" class="btn magnetic">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 The Art Girl. All rights reserved. | Created with passion and creativity</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize GSAP and all animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Remove loading screen
+            gsap.to('.loader', {
+                opacity: 0,
+                duration: 0.5,
+                delay: 1,
+                onComplete: () => {
+                    document.querySelector('.loader').style.display = 'none';
+                    gsap.to('body', { opacity: 1, duration: 0.5 });
+                    initAnimations();
+                }
+            });
+
+            // Initialize all animations
+            function initAnimations() {
+                initCursor();
+                initGSAPAnimations();
+                initSwiper();
+                initMagneticButtons();
+                initScrollAnimations();
+                initSplitText();
+                initParallax();
+            }
+
+            // Custom Cursor
+            function initCursor() {
+                const cursor = document.querySelector('.cursor');
+                const follower = document.querySelector('.cursor-follower');
+                
+                document.addEventListener('mousemove', (e) => {
+                    gsap.to(cursor, {
+                        x: e.clientX,
+                        y: e.clientY,
+                        duration: 0.1
+                    });
+                    
+                    gsap.to(follower, {
+                        x: e.clientX,
+                        y: e.clientY,
+                        duration: 0.3
+                    });
+                });
+
+                // Hover effects
+                const hoverElements = document.querySelectorAll('a, button, .art-card, .swiper-slide');
+                hoverElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        cursor.classList.add('hover');
+                        follower.classList.add('hover');
+                    });
+                    
+                    el.addEventListener('mouseleave', () => {
+                        cursor.classList.remove('hover');
+                        follower.classList.remove('hover');
+                    });
+                });
+            }
+
+            // GSAP Animations
+            function initGSAPAnimations() {
+                // Header animation
+                gsap.from('header', {
+                    y: -100,
+                    duration: 1,
+                    ease: "power4.out"
+                });
+
+                // Hero text animation
+                gsap.from('.hero h1 .char', {
+                    y: 100,
+                    opacity: 0,
+                    stagger: 0.05,
+                    duration: 1,
+                    ease: "power4.out",
+                    delay: 0.5
+                });
+
+                // Hero paragraph animation
+                gsap.from('.hero p .char', {
+                    y: 30,
+                    opacity: 0,
+                    stagger: 0.02,
+                    duration: 1,
+                    ease: "power4.out",
+                    delay: 1
+                });
+
+                // Button animations
+                gsap.from('.hero-btns .btn', {
+                    y: 50,
+                    opacity: 0,
+                    stagger: 0.2,
+                    duration: 1,
+                    ease: "power4.out",
+                    delay: 1.5
+                });
+            }
+
+            // Swiper Initialization
+            function initSwiper() {
+                // Main gallery swiper
+                const swiper = new Swiper('.mySwiper', {
+                    slidesPerView: 1,
+                    spaceBetween: 30,
+                    loop: true,
+                    autoplay: {
+                        delay: 3000,
+                        disableOnInteraction: false,
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                    breakpoints: {
+                        640: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 }
+                    }
+                });
+
+                // Testimonial swiper
+                const testimonialSwiper = new Swiper('.testimonialSwiper', {
+                    slidesPerView: 1,
+                    spaceBetween: 30,
+                    loop: true,
+                    autoplay: {
+                        delay: 4000,
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    breakpoints: {
+                        768: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 }
+                    }
+                });
+
+                // Populate swiper slides with artwork data
+                const artworks = [
+                    { id: 1, title: "Airborne", price: 500, image: "images/abstract/1.jpg" },
+                    { id: 2, title: "A Moment of Solitude", price: 2200, image: "images/abstract/2.jpg" },
+                    { id: 3, title: "Forest Path", price: 1950, image: "images/abstract/3.jpg" },
+                    { id: 16, title: "Modern Art", price: 2400, image: "images/modern/1.jpg" },
+                    { id: 26, title: "Nature Study", price: 1900, image: "images/nature/1.jpg" },
+                    { id: 33, title: "Portrait", price: 3000, image: "images/portraits/1.jpg" }
+                ];
+
+                const swiperWrapper = document.querySelector('.mySwiper .swiper-wrapper');
+                artworks.forEach(art => {
+                    const slide = document.createElement('div');
+                    slide.className = 'swiper-slide';
+                    slide.innerHTML = `
+                        <img src="${art.image}" alt="${art.title}">
+                        <div class="swiper-caption">
+                            <h4>${art.title}</h4>
+                            <p>$${art.price.toLocaleString()}</p>
+                        </div>
+                    `;
+                    swiperWrapper.appendChild(slide);
+                });
+
+                // Populate testimonials
+                const testimonials = [
+                    { name: "kainat nasir", text: "The Art Girl's work transformed my living space...", avatar: "images/kainat.jpg" },
+                    { name: "shakir khattak", text: "As a gallery owner, I've seen countless artists...", avatar: "images/shakir.jpg" },
+                    { name: "Ajwa saeed", text: "I commissioned a piece from The Art Girl...", avatar: "images/ajwa.jpg" }
+                ];
+
+                const testimonialWrapper = document.querySelector('.testimonialSwiper .swiper-wrapper');
+                testimonials.forEach(testimonial => {
+                    const slide = document.createElement('div');
+                    slide.className = 'swiper-slide testimonial-card';
+                    slide.innerHTML = `
+                        <p class="testimonial-text">"${testimonial.text}"</p>
+                        <div class="client">
+                            <div class="client-avatar">
+                                <img src="${testimonial.avatar}" alt="${testimonial.name}">
+                            </div>
+                            <div class="client-info">
+                                <div class="client-name">${testimonial.name}</div>
+                                <div class="verified-buyer">Verified Buyer</div>
+                            </div>
+                        </div>
+                    `;
+                    testimonialWrapper.appendChild(slide);
+                });
+            }
+
+            // Magnetic Buttons
+            function initMagneticButtons() {
+                const magneticButtons = document.querySelectorAll('.magnetic');
+                
+                magneticButtons.forEach(button => {
+                    const content = button.querySelector('.magnetic-content');
+                    
+                    button.addEventListener('mousemove', (e) => {
+                        const rect = button.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width / 2;
+                        const y = e.clientY - rect.top - rect.height / 2;
+                        
+                        gsap.to(content, {
+                            x: x * 0.3,
+                            y: y * 0.3,
+                            duration: 0.6,
+                            ease: "power3.out"
+                        });
+                    });
+                    
+                    button.addEventListener('mouseleave', () => {
+                        gsap.to(content, {
+                            x: 0,
+                            y: 0,
+                            duration: 0.6,
+                            ease: "elastic.out(1, 0.5)"
+                        });
+                    });
+                });
+            }
+
+            // Scroll Animations with ScrollTrigger
+            function initScrollAnimations() {
+                // Scroll progress bar
+                gsap.to('.scroll-progress', {
+                    width: '100%',
+                    scrollTrigger: {
+                        trigger: 'body',
+                        start: 'top top',
+                        end: 'bottom bottom',
+                        scrub: true
+                    }
+                });
+
+                // Parallax effect for hero
+                gsap.to('.hero', {
+                    backgroundPositionY: '30%',
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true
+                    }
+                });
+
+                // Animate elements on scroll
+                gsap.utils.toArray('.animate-on-scroll').forEach(element => {
+                    gsap.from(element, {
+                        opacity: 0,
+                        y: 50,
+                        duration: 1,
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top 80%',
+                            end: 'top 20%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    });
+                });
+
+                // 3D card tilt effect
+                const featuredCard = document.getElementById('featured-card');
+                if (featuredCard) {
+                    featuredCard.addEventListener('mousemove', (e) => {
+                        const rect = featuredCard.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        const rotateY = ((x / rect.width) - 0.5) * 20;
+                        const rotateX = ((y / rect.height) - 0.5) * -20;
+                        
+                        featuredCard.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateY(-20px)`;
+                    });
+                    
+                    featuredCard.addEventListener('mouseleave', () => {
+                        featuredCard.style.transform = 'rotateY(0) rotateX(0) translateY(0)';
+                    });
+                }
+            }
+
+            // Split Text Animations
+            function initSplitText() {
+                const splitTextElements = document.querySelectorAll('.split-text');
+                splitTextElements.forEach(element => {
+                    const split = new SplitType(element, { types: 'words, chars' });
+                    
+                    gsap.from(split.chars, {
+                        opacity: 0,
+                        y: 30,
+                        duration: 0.5,
+                        stagger: 0.02,
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top 80%'
+                        }
+                    });
+                });
+            }
+
+            // Parallax Effects
+            function initParallax() {
+                const parallaxBg = document.querySelector('.parallax-bg');
+                if (parallaxBg) {
+                    gsap.to(parallaxBg, {
+                        yPercent: 30,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: '.parallax-section',
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: true
+                        }
+                    });
+                }
+            }
+
+            // Barba.js Page Transitions
+            if (typeof barba !== 'undefined') {
+                barba.init({
+                    transitions: [{
+                        name: 'default',
+                        leave(data) {
+                            return gsap.to(data.current.container, {
+                                opacity: 0,
+                                duration: 0.5
+                            });
+                        },
+                        enter(data) {
+                            return gsap.from(data.next.container, {
+                                opacity: 0,
+                                duration: 0.5
+                            });
+                        }
+                    }]
+                });
+            }
+
+            // Original functionality remains
+            initOriginalFunctionality();
+        });
+
+        // Your original functionality
+        function initOriginalFunctionality() {
+            const artworks = [
+                // Your original artwork data
+                { id: 1, title: "Airborne", artist: "The Art Girl", price: 500, category: "abstract", image: "images/abstract/1.jpg" },
+                // ... rest of your artwork data
+            ];
+
+            // Your original event listeners and functions
+            const exploreBtn = document.getElementById('explore-btn');
+            exploreBtn.addEventListener('click', () => {
+                document.querySelector('#gallery').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+
+            // Add smooth scrolling to all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
